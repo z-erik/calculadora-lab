@@ -71,7 +71,7 @@ function hacerOperacion(num1,num2,desicion){
 }
 
 
-//mientras sea dieferente a las opciones mostradas no se puede avanzar
+//mientras sea diferente a las opciones mostradas no se puede avanzar
 do{
 desicion=parseInt(prompt("♦♦♦CALCULADORA♦♦♦ \n \nIngrese el numero de la operacion a realizar\n \n1. Suma\n2. Resta\n3. Multplicacion\n4. Division "));
 determinarOperacion(desicion);
@@ -91,7 +91,8 @@ console.log(Number.isNaN(valor2)?"VALOR NO VALIDO":valor2);
 
 
 //si todo lo demas es correcto se imprime lo siguiente
-console.log(`El resultado de la operacion con los valores  ${valor1} y ${valor2} = ${hacerOperacion(valor1,valor2,desicion)}`);
+console.log(determinarOperacion(desicion));
+console.log(`El resultado de la operacion con los valores  ${valor1} y ${valor2} es ${hacerOperacion(valor1,valor2,desicion)}`);
 
 
 
