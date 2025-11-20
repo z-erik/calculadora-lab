@@ -1,41 +1,69 @@
 
 let desicion=1;
 let opcionNoValida=false;
+let terminar=false;
+
+//funciones de operaciones
+function suma(num1,num2){
+    return num1+num2;
+}
+function resta(num1,num2){
+    return num1-num2;
+}
+function multiplicacion(num1,num2){
+    return num1*num2;
+}
+function division(num1,num2){
+    return num1/num2;
+}
+
+
+
+
 
 //funcion para escojer que operacion realizar
+//en caso de que no sea ninguna de las siguientes se activa la variable
+//  opcion no valida que impide que el programa siga
 function determinarOperacion(num){
  opcionNoValida=false;
     switch(num){
-    case 1:console.log("Usted ha ingresado Suma");
+    case 1:return "Usted ha ingresado Suma";
     break;
-    case 2:console.log("Usted ha ingresado Resta");
+    case 2:return "Usted ha ingresado Resta";
     break;
-    case 3:console.log("Usted ha ingresado Multiplicacion");
+    case 3: return "Usted ha ingresado Multiplicacion";
     break;
-    case 4:console.log("Usted ha ingresado Division");
+    case 4:return "Usted ha ingresado Division";
     break;
-    default:console.log("Ingrese un valor valido");
+    default:
     opcionNoValida=true;
+    return"Ingrese una operacion valida";
+    
     break;
 
     }
 }
 
-
+//funcion que devuelve el resultado determinando la operacion con la variable desicion
+//derechos reservados de erik
 function hacerOperacion(num1,num2,desicion){
 
    switch(desicion){
-    case 1:console.log(`El resultado de la suma es ${num1+num2}`);
+    case 1: 
+    return suma(num1,num2);
     break;
-    case 2:console.log(`El resultado de la resta es ${num1-num2}`);
+    case 2:
+    return resta(num1,num2);
     break;
-    case 3:console.log(`El resultado de la Multiplicacion es ${num1*num2}`);
+    case 3:
+    return multiplicacion(num1,num2);
     break;
     case 4:
         if(num2==0){
-            console.log("No se puede dividir entre cero ingrese otros valor")
+            return "No se puede dividir entre cero ingrese otro valor";
+        
         }else{
-             console.log(`El resultado de Division es ${num1/num2}`);
+            return division(num1,num2);
         }
 
     break;
@@ -43,21 +71,27 @@ function hacerOperacion(num1,num2,desicion){
 }
 
 
-
 //mientras sea dieferente a las opciones mostradas no se puede avanzar
 do{
-desicion=parseInt(prompt("Ingrese el numero de la operacion a realizar \n1.Suma\n2.Resta\n3.Multplicacion\n4.Division"));
+desicion=parseInt(prompt("♦♦♦CALCULADORA♦♦♦ \n \nIngrese el numero de la operacion a realizar\n \n1. Suma\n2. Resta\n3. Multplicacion\n4. Division "));
 determinarOperacion(desicion);
+console.log(determinarOperacion(desicion));
 }while(opcionNoValida);
 
-//Mientras que los valores no sean enteros no se puede avanzar
+//Mientras que los valores no sean float no se puede avanzar
 do{
-valor1=parseInt(prompt("Ingrese el primer valor"));
-valor2=parseInt(prompt("Ingrese el segundo valor"));
+valor1=parseFloat(prompt("Ingrese el primer valor"));
+console.log(Number.isNaN(valor1)?"VALOR NO VALIDO":valor1);
+
+
+valor2=parseFloat(prompt("Ingrese el segundo valor"));
+console.log(Number.isNaN(valor2)?"VALOR NO VALIDO":valor2);
+
 }while(Number.isNaN(valor1) || Number.isNaN(valor2) );
 
-hacerOperacion(valor1,valor2,desicion);
 
+//si todo lo demas es correcto se imprime lo siguiente
+console.log(`El resultado de la operacion con los valores  ${valor1} y ${valor2} = ${hacerOperacion(valor1,valor2,desicion)}`);
 
 
 
